@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    working_dir: /app
+    env_file:
+      - ./.env
+    environment:
+      MODEL_NAME: ${MODEL_NAME:-gemini-2.5-flash}
+      DATABASE_URL: ${DATABASE_URL:-sqlite:///./app/data/refund_agent.db}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ./backend:/app
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+    working_dir: /app
+    env_file:
+      - ./.env
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
