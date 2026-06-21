@@ -187,5 +187,39 @@ def ensure_demo_approval_case(session=None) -> bool:
     return True
 
 
+def reset_demo_approval_case(session=None) -> bool:
+    owns_session = session is None
+    if owns_session:
+        session = SessionLocal()
+
+    assert session is not None
+
+    order = session.scalar(select(Order).where(Order.order_id == DEMO_APPROVAL_ORDER_ID))
+    if order is None:
+        ensure_demo_approval_case(session)
+        order = session.scalar(select(Order).where(Order.order_id == DEMO_APPROVAL_ORDER_ID))
+
+    if order is None:
+        if owns_session:
+            session.close()
+        return False
+
+    related_refunds = list(session.scalars(select(Refund).where(Refund.order_id == order.id)))
+    for refund in related_refunds:
+        session.delete(refund)
+
+    order.refunded = False
+    order.purchase_date = date.today() - timedelta(days=7)
+    order.delivery_date = date.today() - timedelta(days=4)
+    order.order_status = "Delivered"
+    order.damaged = False
+
+    session.commit()
+
+    if owns_session:
+        session.close()
+    return True
+
+
 if __name__ == "__main__":
     seed()

@@ -23,6 +23,7 @@ from app.services.gemini_service import GeminiService
 from app.services.logging_service import LoggingService
 from app.services.order_service import OrderService
 from app.services.websocket import ws_manager
+from app.database.seed import reset_demo_approval_case
 
 router = APIRouter()
 workflow_sessions: dict[str, dict] = {}
@@ -80,6 +81,7 @@ def reset_demo_state(
     cleared_logs = logging_service.clear_all()
     cleared_conversations = conversation_service.clear_all()
     workflow_sessions.clear()
+    reset_demo_approval_case()
     return {
         "status": "ok",
         "cleared_logs": cleared_logs,
