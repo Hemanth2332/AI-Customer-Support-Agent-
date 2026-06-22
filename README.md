@@ -122,16 +122,12 @@ Frontend:
 VITE_API_URL=http://localhost:8000
 ```
 
-Important:
-Set `GEMINI_API_KEY` through environment variables or a `.env` file. Do not hardcode API keys in source files.
-
 ## Running the Project
 
-1. Copy `.env.example` to `.env` if you want custom values.
-2. Start the backend once so it can auto-create tables and seed mock CRM data if the database is empty.
-3. Start backend and frontend locally, or run everything with Docker Compose.
-4. Open the customer chat at `/`.
-5. Open the admin dashboard at `/admin`.
+1. Start the backend once so it can auto-create tables and seed mock CRM data if the database is empty.
+2. Start backend and frontend locally, or run everything with Docker Compose.
+3. Open the customer chat at `/`.
+4. Open the admin dashboard at `/admin`.
 
 ## Database Migrations
 
